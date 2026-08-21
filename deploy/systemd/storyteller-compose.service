@@ -1,0 +1,15 @@
+[Unit]
+Description=Storyteller Postgres and Redis (Docker Compose)
+Requires=docker.service
+After=docker.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+WorkingDirectory=/git/storyteller
+ExecStart=/usr/bin/docker compose up -d
+ExecStop=/usr/bin/docker compose stop
+TimeoutStartSec=90
+
+[Install]
+WantedBy=multi-user.target

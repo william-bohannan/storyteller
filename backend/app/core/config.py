@@ -17,7 +17,8 @@ class Settings(BaseSettings):
     app_name: str = "jarvis"
     debug: bool = False
     api_host: str = "127.0.0.1"
-    api_port: int = 8000
+    api_port: int = 8001
+    cookie_path: str = "/storyteller"
 
     test_user: str = ""
     test_password: str = ""

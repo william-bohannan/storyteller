@@ -85,7 +85,7 @@ def session_cookie_kwargs(request: Request, token: str | None = None) -> dict[st
         "httponly": True,
         "samesite": "lax",
         "secure": cookie_secure(request),
-        "path": "/",
+        "path": settings.cookie_path,
     }
     if token is not None:
         kwargs["value"] = token

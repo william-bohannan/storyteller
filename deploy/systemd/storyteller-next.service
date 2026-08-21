@@ -1,0 +1,19 @@
+[Unit]
+Description=Storyteller Next.js (localhost only)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=nexus
+Group=nexus
+WorkingDirectory=/git/storyteller/frontend
+Environment=NODE_ENV=production
+Environment=HOSTNAME=127.0.0.1
+Environment=PORT=3001
+ExecStart=/git/storyteller/frontend/node_modules/.bin/next start --hostname 127.0.0.1 --port 3001
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
