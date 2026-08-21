@@ -1,4 +1,4 @@
-#!/home/nexus/miniforge3/envs/jarvis/bin/python
+#!/home/nexus/miniforge3/envs/storyteller/bin/python
 """TaskIQ worker entry point.
 
 Run from backend/:

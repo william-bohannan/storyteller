@@ -1,4 +1,4 @@
-name: jarvis
+name: storyteller
 channels:
   - conda-forge
 dependencies:

@@ -29,21 +29,21 @@ backend/
 
 ## Prerequisites
 
-- Conda (Miniforge) with the `jarvis` env — **Python 3.14**
+- Conda (Miniforge) with the `storyteller` env — **Python 3.14**
 - Docker (Postgres + Redis)
 - `XAI_API_KEY` from [console.x.ai](https://console.x.ai)
 
 ## Setup
 
 ```bash
-cd /git/jarvis
+cd /git/storyteller
 cp .env.example .env
 # edit .env and set XAI_API_KEY
 
 docker compose up -d
 
 # Miniforge is at ~/miniforge3 (already on this VPS).
-# New shells auto-activate the `jarvis` env (Python 3.14).
+# Run `storyteller` in a shell to activate the env and cd here.
 # first-time / other machines:
 # conda env create -f environment.yml
 

@@ -1,4 +1,4 @@
-#!/home/nexus/miniforge3/envs/jarvis/bin/python
+#!/home/nexus/miniforge3/envs/storyteller/bin/python
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI

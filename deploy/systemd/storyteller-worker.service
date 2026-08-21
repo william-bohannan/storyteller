@@ -9,10 +9,10 @@ Type=simple
 User=nexus
 Group=nexus
 WorkingDirectory=/git/storyteller/backend
-Environment=PATH=/home/nexus/miniforge3/envs/jarvis/bin:/usr/bin:/bin
+Environment=PATH=/home/nexus/miniforge3/envs/storyteller/bin:/usr/bin:/bin
 Environment=PYTHONUNBUFFERED=1
 ExecStartPre=/bin/bash -c 'for i in $(seq 1 30); do ss -ltn | grep -q "127.0.0.1:6379" && exit 0; sleep 1; done; echo "redis not ready on 127.0.0.1:6379"; exit 1'
-ExecStart=/home/nexus/miniforge3/envs/jarvis/bin/taskiq worker workers.worker:broker
+ExecStart=/home/nexus/miniforge3/envs/storyteller/bin/taskiq worker workers.worker:broker
 Restart=always
 RestartSec=3
 
