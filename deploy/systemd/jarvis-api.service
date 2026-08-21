@@ -1,0 +1,20 @@
+[Unit]
+Description=Jarvis FastAPI (localhost only)
+Requires=jarvis-compose.service
+After=network-online.target jarvis-compose.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=nexus
+Group=nexus
+WorkingDirectory=/git/jarvis/backend
+Environment=PATH=/home/nexus/miniforge3/envs/jarvis/bin:/usr/bin:/bin
+Environment=PYTHONUNBUFFERED=1
+ExecStartPre=/bin/bash -c 'for i in $(seq 1 30); do ss -ltn | grep -q "127.0.0.1:5432" && exit 0; sleep 1; done; echo "postgres not ready on 127.0.0.1:5432"; exit 1'
+ExecStart=/home/nexus/miniforge3/envs/jarvis/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
